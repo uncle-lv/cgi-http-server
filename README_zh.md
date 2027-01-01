@@ -17,7 +17,7 @@
 
 1.安装libev、Python3
 ```bash
-sudo apt install -y libev-dev python3
+sudo apt install -y build-essential libev-dev python3
 ```
 
 2.将项目代码拉取到本地
@@ -32,7 +32,7 @@ make
 
 4、运行服务器（端口号是可选参数）
 ```bash
-./server {port}
+./bin/server {port}
 ```
 
 <br>
@@ -40,6 +40,8 @@ make
 > 与tiny-httpd类似，cgi http server也提供了`/index.html`、`/login.html`等几个url路由供使用者测试。
 > 
 > CGI脚本需要有执行权限。
+
+> **关于 Python 3.13+ 的说明：** Python 3.13 起已移除 `cgi` 与 `cgitb` 模块（PEP 594）。因此示例脚本 `www/cgi-bin/hello.cgi` 已不再导入 `cgi`/`cgitb`，改为使用标准库 `urllib.parse` 解析表单数据，且 shebang 指向 `python3`。如果你自行编写 CGI 脚本，在 Python 3.13+ 上请避免使用已被移除的 `cgi` 模块。
 
 ## 代码结构
 
@@ -54,7 +56,8 @@ src
 ├── log.c
 ├── log.h
 ├── Makefile
-├── server
+├── bin
+│   └── server
 └── server.c
 ```
 

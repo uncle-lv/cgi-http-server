@@ -17,7 +17,7 @@ A CGI Web Server which is inspired by tiny-httpd and enhanced with the third-par
 
 1.Install libev and Python3.
 ```bash
-sudo apt install -y libev-dev python3
+sudo apt install -y build-essential libev-dev python3
 ```
 
 2.Pull the source code.
@@ -32,7 +32,7 @@ make
 
 4、Run CGI Server (the argument `port` is optional)
 ```bash
-./server {port}
+./bin/server {port}
 ```
 
 <br>
@@ -40,6 +40,8 @@ make
 > There are several urls for testing, `/index.html`、`/login.html` and etc.
 > 
 > You should have the execute permission of CGI scripts.
+
+> **Note for Python 3.13+:** Python 3.13 removed the `cgi` and `cgitb` modules (PEP 594). The example script `www/cgi-bin/hello.cgi` therefore no longer imports `cgi`/`cgitb`; it parses form data with the standard library `urllib.parse`, and its shebang points to `python3`. If you write your own CGI scripts, avoid the removed `cgi` module on Python 3.13+.
 
 ## Code Structure
 
@@ -54,7 +56,8 @@ src
 ├── log.c
 ├── log.h
 ├── Makefile
-├── server
+├── bin
+│   └── server
 └── server.c
 ```
 
